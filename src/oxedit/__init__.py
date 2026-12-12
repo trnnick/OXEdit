@@ -1,0 +1,1 @@
+"""OpenXcom savegame editor."""

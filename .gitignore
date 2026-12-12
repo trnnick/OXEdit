@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Build output
+build/
+dist/
+*.spec
+
+# Game data, mods and personal saves (not redistributable / private)
+Game/
+Mods/
+*.sav
+*.sav.bak
+github_URL.txt
