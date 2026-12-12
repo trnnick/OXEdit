@@ -29,6 +29,9 @@ A desktop editor for [OpenXcom](https://openxcom.org) saves of **UFO: Enemy Unkn
 The editor has ten tabs: **World, Soldiers, Base, Stores, Crafts, Research, Funding, Battle, Missions, Help**. Geoscape saves open on World, battlescape saves on Battle. Toolbar: game switch (xcom1 / xcom2), Open, Save, Save as, Reload, Folders, **About**, **Font size**. Table columns can be resized, moved and sorted by clicking a header.
 
 ### World
+
+![World tab](docs/screenshots/world.png)
+
 - Funds.
 - Flat world map built from the game's globe data. Drag it or use the arrows to turn the globe; it starts centred on Europe and **Centre** returns there.
 - Shows X-COM bases, crafts in flight, UFOs, alien bases and mission sites.
@@ -39,6 +42,9 @@ The editor has ten tabs: **World, Soldiers, Base, Stores, Crafts, Research, Fund
 - Save details and the list of loaded or missing mods.
 
 ### Soldiers
+
+![Soldiers tab](docs/screenshots/soldiers.png)
+
 - The soldier and their equipment slots, cut from the game's inventory screen and zoomed in.
 - Name, rank (with the game's rank icons), armor, sex, look, missions, kills, days wounded, psi training.
 - Hover over a stat to see how the game uses it (TU, stamina, bravery, reactions, psi strength and so on).
@@ -53,6 +59,9 @@ The editor has ten tabs: **World, Soldiers, Base, Stores, Crafts, Research, Fund
 - Rank summary: how many sergeants, captains, colonels and commanders the game allows for your soldier count.
 
 ### Base
+
+![Base tab](docs/screenshots/base.png)
+
 - Base layout from the game graphics, with crafts parked in their hangars and the days left on facilities under construction. Click a facility to select it.
 - **Build** a facility: a rectangle of its size follows the mouse (green = allowed, red = not), finished at once or under construction.
 - **Dismantle** is refused, with the reason, when the game would refuse: the access lift, a facility whose capacity is still in use (a hangar names the craft parked in it), or one that would cut other facilities off.
@@ -62,27 +71,42 @@ The editor has ten tabs: **World, Soldiers, Base, Stores, Crafts, Research, Fund
 - Production: edit progress, or complete orders (delivered at the next game hour).
 
 ### Stores
+
+![Stores tab](docs/screenshots/stores.png)
+
 - Items and live aliens per base: edit counts, add, delete rows, or empty the stores or containment.
 - Space used/total.
 - Transfers in transit: edit the hours left, or make everything arrive now.
 
 ### Crafts
+
+![Crafts tab](docs/screenshots/crafts.png)
+
 - The craft drawn on an empty hangar (UFO hangar or TFTD sub pen).
 - Fuel, damage, status, weapon ammo (limited by the rules); refuel, repair and rearm one craft or all.
 - Change the weapon in each slot. A removed weapon and its ammunition go to the stores.
 - **Add** a craft if a hangar is free, or **delete** one: its crew stay in the base, and its weapons, ammunition, cargo and tanks go to the stores.
 
 ### Research
+
+![Research tab](docs/screenshots/research.png)
+
 - Projects in progress: edit progress and scientists, switch topic, cancel, or complete (the free topic from `getOneFree` is granted too).
 - Start a new project. Lab space and idle scientists are checked, and you are asked before using a topic the game would not offer.
 - Mark topics as researched (topics with missing prerequisites are hidden unless you ask for them).
 
 ### Funding
+
+![Funding tab](docs/screenshots/funding.png)
+
 - Per country: this month's funding, X-COM and alien activity, pact with the aliens.
 - Per region: X-COM and alien activity. Research score.
 - The month's score so far and the total monthly funding.
 
 ### Battle (battlescape saves only; these open on this tab)
+
+![Battle tab](docs/screenshots/battle.png)
+
 - Unit table filtered by side, state and alien rank (any, high-ranking, low-ranking, or one specific rank).
 - Heal, remove stun, remove psi effects (mind control, panic), resurrect, stun, kill, **panic** (morale 0: the unit panics or goes berserk when its side's next turn starts), for any side.
 - **Kill all aliens** still standing (mind-controlled ones too); unconscious aliens are left alive for capture.
@@ -93,6 +117,9 @@ The editor has ten tabs: **World, Soldiers, Base, Stores, Crafts, Research, Fund
 - On opening, body items with the wrong corpse type (made by editor versions before 1.0) are repaired, so stunned aliens can be captured.
 
 ### Missions
+
+![Missions tab](docs/screenshots/missions.png)
+
 - A short explanation of how alien missions work (they are hidden in the game).
 - Every alien mission: its number (matching the *Mission no.* of its UFOs; selecting a mission selects its UFOs), type, region, race, what it does, its status (current wave, UFOs still out) and the countdown to the next wave, which can be edited.
 - **Delete missions:** the mission and all its UFOs go; no further waves come. Sites and alien bases it already made stay.
@@ -168,7 +195,8 @@ OXEdit/
 ├── build_exe.bat           Builds dist\OXEdit.exe with PyInstaller
 ├── OXEdit.spec             PyInstaller settings: what goes into the exe and what is left out
 ├── docs/
-│   └── TECHNICAL_NOTES.md  Save format, rule sources, limits and game formulas used by the editor
+│   ├── TECHNICAL_NOTES.md  Save format, rule sources, limits and game formulas used by the editor
+│   └── screenshots/        One screenshot per tab, used in this README
 └── src/
     └── oxedit/             The editor (Python package)
         ├── __main__.py     Entry point: python -m oxedit [save]
@@ -192,7 +220,7 @@ OXEdit/
         ├── missions.py     Mission sites and crashed UFOs from the rules; spawning; mission status
         ├── battle.py       Battlescape edits: heal, stun, kill, resurrect, psi, bodies, statistics
         ├── resources/      Application icon (oxedit.ico, oxedit.png); features.md, the Features
-        │                   section of this README shown on the Help tab (a test keeps them equal)
+        │                   section of this README (without screenshots) shown on the Help tab (a test keeps them equal)
         └── tests/
             └── test_core.py  Tests on sample saves
 ```

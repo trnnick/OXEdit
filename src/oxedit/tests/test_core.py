@@ -1,5 +1,6 @@
 """Core tests. Run: python -m oxedit.tests.test_core  (from the project folder).
 Uses Test.sav (xcom1), Text2.sav (xcom2), Game/ and Mods/ from the project folder."""
+import re
 import os
 import random
 from pathlib import Path
@@ -289,6 +290,8 @@ def test_help_matches_readme():
     """The Help tab's text is the README's Features section; keep them the same."""
     readme = (_REPO / "README.md").read_text(encoding="utf-8")
     section = readme.split("## Features\n", 1)[1].split("\n---\n", 1)[0]
+    # screenshots are left out of the Help tab: drop "![..](..)" lines and the blank line after them
+    section = re.sub(r"!\[[^\n]*\)\n\n", "", section)
     res = (_REPO / "src" / "oxedit" / "resources" / "features.md").read_text(encoding="utf-8")
     assert section.strip() == res.strip(), "copy the README Features section to resources/features.md"
     from oxedit.app_help import features_html
